@@ -1,3 +1,4 @@
+
 # Static Analyzer for a Small Expression Language
 
 This is a compact Haskell implementation of the CS 252 proposal project.
@@ -51,3 +52,5 @@ cabal test
 ```
 
 With Stack, create a normal Stack project and keep the same `src`, `app`, and `test` folders.
+=======
+# static-analyzer-haskell
