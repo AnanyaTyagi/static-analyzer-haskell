@@ -1,0 +1,50 @@
+cabal-version:      3.0
+name:               static-analyzer-small-expr
+version:            0.1.0.0
+synopsis:           Static analyzer for a small expression language
+license:            MIT
+build-type:         Simple
+
+common warnings
+  ghc-options: -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns
+
+library
+  import: warnings
+  exposed-modules:
+      Language.AST
+      Language.Parser
+      Language.Scope
+      Language.TypeCheck
+      Language.DeadCode
+      Language.Analyzer
+  hs-source-dirs:   src
+  build-depends:
+      base >=4.14 && <5
+    , containers
+    , megaparsec >=9
+    , parser-combinators
+    , text
+  default-language: Haskell2010
+
+executable static-analyzer
+  import: warnings
+  main-is:          Main.hs
+  hs-source-dirs:   app
+  build-depends:
+      base >=4.14 && <5
+    , static-analyzer-small-expr
+    , megaparsec >=9
+    , text
+  default-language: Haskell2010
+
+test-suite analyzer-tests
+  import: warnings
+  type:             exitcode-stdio-1.0
+  main-is:          Main.hs
+  hs-source-dirs:   test
+  build-depends:
+      base >=4.14 && <5
+    , static-analyzer-small-expr
+    , HUnit
+    , text
+  default-language: Haskell2010

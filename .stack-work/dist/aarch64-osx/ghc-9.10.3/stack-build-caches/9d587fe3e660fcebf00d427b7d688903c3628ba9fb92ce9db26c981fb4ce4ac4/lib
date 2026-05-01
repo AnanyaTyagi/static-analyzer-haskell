@@ -1,0 +1,14 @@
+/Users/AnanyaTyagi/Desktop/static-analyzer-small-expr/src/Language/AST.hs:
+  hash: da489b3b6cd6d738158014257921e3e4ef3673607461274d5800938a79a32780
+/Users/AnanyaTyagi/Desktop/static-analyzer-small-expr/src/Language/Analyzer.hs:
+  hash: d05eaf89ff96b4c66185d787f92836d141d3eeadf6d60b5163e700b02b4fce6c
+/Users/AnanyaTyagi/Desktop/static-analyzer-small-expr/src/Language/DeadCode.hs:
+  hash: 50d18d11c36b28289be73b8ce171deada8317a02cfafdc1bf6fb311507d1a067
+/Users/AnanyaTyagi/Desktop/static-analyzer-small-expr/src/Language/Parser.hs:
+  hash: e8adb8c54361d39bb47a1fc8442491547241330c6fe1227b60b27dcbd0ac3afc
+/Users/AnanyaTyagi/Desktop/static-analyzer-small-expr/src/Language/Scope.hs:
+  hash: e937a0b4e0ec1c7cb90b1feeffc05e20f6c5ff149856bd7facf471e15e26886a
+/Users/AnanyaTyagi/Desktop/static-analyzer-small-expr/src/Language/TypeCheck.hs:
+  hash: d48305bb59807f829cc1bd4314e514a1d9f04cdeeed4614a01ac9a2cbb70d2a3
+/Users/AnanyaTyagi/Desktop/static-analyzer-small-expr/static-analyzer-small-expr.cabal:
+  hash: b6961c1910d9804f5cddce6a3504cae12c56b9a0565240a8e7eaba8bbcbade4e

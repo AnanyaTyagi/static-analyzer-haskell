@@ -1,0 +1,2 @@
+let f = \x : Int => x + 1 in
+f 41

@@ -1,0 +1,5 @@
+let unused = true in
+if false then
+  y + 1
+else
+  true + 2
