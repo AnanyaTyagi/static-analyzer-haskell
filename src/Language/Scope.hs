@@ -1,6 +1,6 @@
 module Language.Scope
   ( scopeDiagnostics
-  , freeVars
+  , usedVars
   ) where
 
 import qualified Data.Set as Set
@@ -32,18 +32,18 @@ scopeDiagnostics = go Set.empty
       EApp _ f a -> go env f ++ go env a
 
     unused p x body =
-      [Diagnostic Warning p ("Bound variable " ++ show x ++ " is never used") | x `Set.notMember` freeVars body]
+      [Diagnostic Warning p ("Bound variable " ++ show x ++ " is never used") | x `Set.notMember` usedVars body]
 
-freeVars :: Expr -> Set.Set Name
-freeVars expr = case expr of
+usedVars :: Expr -> Set.Set Name
+usedVars expr = case expr of
   EInt _ _ -> Set.empty
   EBool _ _ -> Set.empty
   EVar _ x -> Set.singleton x
-  EAdd _ a b -> freeVars a `Set.union` freeVars b
-  ESub _ a b -> freeVars a `Set.union` freeVars b
-  ELt _ a b -> freeVars a `Set.union` freeVars b
-  EEq _ a b -> freeVars a `Set.union` freeVars b
-  EIf _ c t f -> freeVars c `Set.union` freeVars t `Set.union` freeVars f
-  ELet _ x value body -> freeVars value `Set.union` Set.delete x (freeVars body)
-  ELam _ x _ body -> Set.delete x (freeVars body)
-  EApp _ f a -> freeVars f `Set.union` freeVars a
+  EAdd _ a b -> usedVars a `Set.union` usedVars b
+  ESub _ a b -> usedVars a `Set.union` usedVars b
+  ELt _ a b -> usedVars a `Set.union` usedVars b
+  EEq _ a b -> usedVars a `Set.union` usedVars b
+  EIf _ c t f -> usedVars c `Set.union` usedVars t `Set.union` usedVars f
+  ELet _ x value body -> usedVars value `Set.union` Set.delete x (usedVars body)
+  ELam _ x _ body -> Set.delete x (usedVars body)
+  EApp _ f a -> usedVars f `Set.union` usedVars a

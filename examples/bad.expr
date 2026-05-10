@@ -1,3 +1,54 @@
+-- DEMO CASE 1: Undefined variable
+-- x + 1
+
+-- DEMO CASE 2: Unused variable
+-- let x = 5 in 10
+
+-- DEMO CASE 3: Type error in addition
+-- true + 2
+
+-- DEMO CASE 4: Type error in subtraction
+-- 10 - false
+
+-- DEMO CASE 5: Type error in comparison
+-- true < 5
+
+-- DEMO CASE 6: If condition not Bool
+-- if 10 then 1 else 2
+
+-- DEMO CASE 7: If branches mismatch
+-- if true then 1 else false
+
+-- DEMO CASE 8: Dead code (then unreachable)
+-- if false then 1 else 2
+
+-- DEMO CASE 9: Dead code (else unreachable)
+-- if true then 1 else 2
+
+-- DEMO CASE 10: Calling non-function
+-- 5 10
+
+-- DEMO CASE 11: Function argument mismatch
+-- let f = \x : Int => x + 1 in
+-- f true
+
+-- DEMO CASE 12: Undefined variable inside function
+-- \x : Int => x + y
+
+-- DEMO CASE 13: Unused lambda parameter
+-- \x : Int => 5
+
+-- DEMO CASE 14: Comparing different types
+-- 1 == true
+
+-- DEMO CASE 15: Comparing functions
+-- (\x : Int => x) == (\y : Int => y)
+
+-- Nested type error
+-- let f = \x : Int => x + 1 in
+-- if true then f 5 else f true
+
+-- MAIN DEMO
 let unused = true in
 if false then
   y + 1
